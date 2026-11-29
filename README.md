@@ -8,13 +8,55 @@ Python [4.54.0], Selenium [4.54.0], Google Chrome [158.0.8127.38].
 Driver handled by Selenium Manager.
 
 ## Prerequisites
-A Gmail account with 2-Step Verification and an app password.
+Install these first:
+1. **Python 3** from https://www.python.org/downloads/ (tick "Add Python to PATH")
+2. **Google Chrome**
+3. **Git** from https://git-scm.com/downloads
+
+You also need a **Gmail account** for receiving the OTP:
+1. Turn on 2-Step Verification in your Google Account.
+2. Create an app password at https://myaccount.google.com/apppasswords
+
+## How to run (Windows PowerShell)
+
+1. Download the project:
+```
+git clone YOUR_REPO_URL
+cd YOUR_REPO_FOLDER
+```
+
+2. Create and activate a virtual environment:
+```
+python -m venv venv
+venv\Scripts\activate
+```
+
+3. Install Selenium and other dependencies:
+```
+```
+Or install Selenium directly:
+```
+pip install selenium==4.54.0
+```
+The other libraries used for reading the OTP come with Python. ChromeDriver is handled by Selenium Manager.
+
+4. Set your Gmail details (needed in each new terminal):
+```
+$env:GMAIL_ADDRESS="your@gmail.com"
+$env:GMAIL_APP_PASSWORD="your app password"
+```
+
+5. Run the script:
+```
+python signup_automation_script.py
+```
+
+If activation is blocked in PowerShell, use Command Prompt instead. There, set the values with `set GMAIL_ADDRESS=your@gmail.com` and `set GMAIL_APP_PASSWORD=yourapppassword`, without quotes.
 
 ## How to run (Windows PowerShell)
 ```
 python -m venv venv
 venv\Scripts\activate
-pip install -r requirements.txt
 $env:GMAIL_ADDRESS="your@gmail.com"
 $env:GMAIL_APP_PASSWORD="your app password"
 python signup_automation_script.py
